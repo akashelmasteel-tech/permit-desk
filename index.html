@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PermitDesk – Technologist Studio</title>
+<meta name="description" content="PermitDesk is a dark studio workbench for Ontario architectural technologists and BCIN designers.">
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--bg:#090d16;--sf:#111827;--s2:#1a2234;--bd:rgba(255,255,255,.08);--bh:rgba(56,189,248,.35);--tx:#f8fafc;--mu:#94a3b8;--pr:#38bdf8;--pg:rgba(56,189,248,.16);--em:#10b981;--emb:rgba(16,185,129,.12);--am:#f59e0b;--amb:rgba(245,158,11,.12);--ro:#f43f5e;--rob:rgba(244,63,94,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font:15px/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(56,189,248,.13),transparent),linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:100% 100%,48px 48px,48px 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h3,.fd{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.025em}
+.mono{font-family:"JetBrains Mono",Consolas,monospace}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(9,13,22,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.nb{max-width:1220px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lm{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#38bdf8,#0284c7);display:grid;place-items:center;font-weight:800;color:#090d16;font-size:.85rem;box-shadow:0 4px 16px rgba(56,189,248,.3)}
+.lt strong{display:block;font-size:1rem;line-height:1.2}.lt span{font-size:.72rem;color:var(--mu)}
+.wrap{max-width:1220px;margin:auto;padding:0 20px}
+.bar{display:flex;gap:6px;flex-wrap:wrap;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:8px;margin:20px 0}
+.bar button{flex:1;min-width:120px;background:none;border:1px solid transparent;color:var(--mu);padding:9px 12px;border-radius:10px;font:600 .82rem Inter,sans-serif;cursor:pointer}
+.bar button:hover{color:var(--tx)}.bar button.on{background:var(--s2);color:var(--pr);border-color:var(--bh)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+.hero{padding:34px 0 26px}.hg{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;font-size:.75rem;font-weight:600;background:var(--pg);color:var(--pr);border:1px solid rgba(56,189,248,.25);margin-bottom:16px}
+.hero h1{font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:800;line-height:1.12;margin-bottom:14px}
+.hero p{color:var(--mu);max-width:540px}
+.hc{background:var(--sf);border:1px solid var(--bh);border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.hh{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--bd);font-size:.72rem;color:var(--pr)}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--ro)}.dots i:nth-child(2){background:var(--am)}.dots i:nth-child(3){background:var(--em)}
+.sr{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.sr strong{display:block;font-size:.84rem}.sr span.s{font-size:.74rem;color:var(--mu)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:22px;margin-bottom:18px}
+.card h3{font-size:1.05rem;margin-bottom:10px}.card p.n{font-size:.84rem;color:var(--mu);margin-bottom:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 14px}
+.badge{display:inline-block;padding:4px 10px;border-radius:6px;font-size:.7rem;font-weight:700;white-space:nowrap}
+.bp{background:var(--emb);color:var(--em);border:1px solid rgba(16,185,129,.25)}.bw{background:var(--amb);color:var(--am);border:1px solid rgba(245,158,11,.25)}.bf{background:var(--rob);color:var(--ro);border:1px solid rgba(244,63,94,.25)}.bi{background:var(--pg);color:var(--pr);border:1px solid rgba(56,189,248,.25)}
+.field{margin-bottom:12px}.field label{display:block;font-size:.78rem;font-weight:600;color:var(--mu);margin-bottom:5px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--tx);padding:10px 13px;border-radius:10px;font:.88rem Inter,sans-serif}
+textarea{font:.76rem/1.6 "JetBrains Mono",Consolas,monospace;min-height:150px;color:#bae6fd;background:#060a12;border-color:var(--bh)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 3px var(--pg)}
+.hint{display:block;font-size:.74rem;color:var(--em);font-weight:600;margin-top:3px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--bd);font-size:.86rem;cursor:pointer}
+.ck input{width:auto;margin-top:5px}.ck small{display:block;color:var(--mu);font-size:.78rem}
+.btn{display:inline-block;padding:9px 18px;border-radius:10px;font:600 .84rem Inter,sans-serif;cursor:pointer;border:1px solid var(--bd);background:var(--s2);color:var(--tx);margin:8px 8px 0 0}
+.btn.p{background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#090d16;border:none;font-weight:700}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.pb{height:7px;background:var(--bd);border-radius:4px;margin:6px 0 12px}.pb i{display:block;height:100%;background:var(--pr);border-radius:4px}
+.qa{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--bd);font-size:.86rem}.qa small{display:block;color:var(--mu)}
+.sheet{background:#fff;border-radius:8px;overflow-x:auto;border:1px solid var(--bh)}.sheet svg{min-width:760px;width:100%;height:auto;display:block}
+.paper{background:#fff;color:#111;border-radius:10px;padding:24px}.paper h2{font-size:1.1rem;margin-bottom:4px}.paper h4{margin:16px 0 6px;font-size:.78rem;text-transform:uppercase;color:#0369a1}.pn{font-size:.78rem;color:#555}.fg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#cbd5e1;border:1px solid #cbd5e1}.fc{background:#fff;padding:8px 10px}.fc small{display:block;font-size:.64rem;text-transform:uppercase;color:#64748b}.fc span{font-size:.84rem;font-weight:600}
+footer{padding:30px 0 50px;text-align:center;color:var(--mu);font-size:.8rem}
+@media(max-width:900px){.hg,.g2{grid-template-columns:1fr}}
+@media print{body{background:#fff}header,.bar,.hero,.np,footer{display:none}.card{border:0;padding:0}}
+</style></head><body>
+<header><div class="nb"><div class="lm">PD</div><div class="lt"><strong>PermitDesk</strong><span>Technologist studio for Ontario permit sets</span></div></div></header>
+<div class="wrap"><div class="bar" id="nav"></div><main id="m"></main></div>
+<footer>Drafting aid only. A BCIN designer or licensed professional reviews and takes responsibility for every submitted drawing. Verify all code values against the current Building Code.</footer>
+<script>
+const $=s=>document.querySelector(s);
+const TY=[["aru","Basement apartment / secondary suite (ARU)"],["add","Home addition"],["wall","Load-bearing wall removal"],["gar","Garden suite / laneway house"],["cus","Custom home / cottage"],["fit","Small commercial fit-out"]];
+const COM=[["Code edition and transition date","Confirm the edition in force on the application date (2024 OBC, O. Reg. 163/24, as amended)."],["Part 3 or Part 9 path","Check area, height and occupancy first."],["Structure","Part 4 or 9.23. Engineer where outside prescriptive limits."],["Fire protection","9.10: separations, spatial separation, alarms (9.10.19 smoke, 9.33.4 CO)."],["Egress and stairs","9.9 egress, 9.8 stairs, guards and handrails."],["Energy","9.36 and SB-12 compliance package."],["Ventilation and HVAC","9.32. Coordinate with the HVAC designer."]];
+const EX={aru:[["Separation between suites","Rating, continuity, sound, penetrations, doors."],["Bedroom egress windows","9.9.10 size and sill height."],["Ceiling heights and exits","9.5 and 9.9."],["Secondary suite variations","Ontario amendments differ from the national code."]],add:[["Footings and frost depth","Tie-in to existing foundation."],["Spatial separation","9.10.14 and 9.10.15."],["Grading and drainage","Confirm with the municipality."]],wall:[["Beam and post design","Engineer calculations and bearing."],["Temporary shoring","Sequence before removal."],["Load path to footings","Check point loads below."]],gar:[["Servicing","Water, sewer, electrical."],["Emergency access path","Street to entrance."],["Spatial separation","9.10.14."]],cus:[["Site servicing","Municipal, septic or well."],["Structural package","Engineer for non-prescriptive elements."]],fit:[["Occupant load and exits","Part 3."],["Barrier-free design","Path and washrooms."],["Alarm and sprinklers","Licensed contractor."]]};
+const ZON=["Zone and permitted use","Setbacks","Lot coverage and floor area","Height and storeys","Parking","ARU or garden suite provisions","Overlays (conservation, heritage, floodplain, site plan)","Minor variance needed?"];
+const DS=[["A000","Cover and sheet index"],["A001","Construction assemblies"],["A003","Fire separation detail"],["A100","Site plan"],["A201","Floor plan"],["A701","Door and window schedules"]];
+Use code with caution.
+const SX={aru:[["F4","Fire separation and sound list"]],add:[["S1","Structural drawings"],["H1","HVAC design"]],wall:[["S1","Engineer letter and drawings"]],gar:[["S1","Structural"],["F5","Servicing and grading"]],cus:[["S1","Structural"],["H1","HVAC"],["F5","Servicing and grading"]],fit:[["S1","Structural"],["H1","HVAC"],["F6","Barrier-free review"]]};
+const SB=[["A002","OBC matrix and construction notes"],["A004","Survey"],["A202","Proposed plans (other levels)"],["A301","Elevations"],["A401","Building sections"],["A601","Wall sections"],["F1","Application form and Schedule 1"],["F2","Energy compliance (SB-12)"]];
+const MS=["Site measure","Concept sign-off","Engineering and OBC detailing","City permit submitted","Approved and RFI support"];
+let S={p:{name:"",client:"",addr:"",muni:"",type:"aru",code:"2024 OBC (O. Reg. 163/24), as amended",firm:"",issue:"Permit application",date:"",lw:15.24,ld:36.58,bw:9.14,bd:11.58,pf:6,ps:1.5,sto:"2"},chk:{},sh:{},q:{sel:"t2"},tr:{},rfi:[],mu:{},sel:"A000",st:{rise:190,run:260,hd:2000},
+d:{kind:"wall",ly:"2",gt:"15.9 mm Type X gypsum board",sd:"4",st:"2x4 wood studs at 400 mm o.c.",ins:"Sound batt insulation",rt:"",ra:""},
+as:"EX1|Exterior wall, wood stud|Cladding (specify); Air barrier; 38x140 wood studs; 140 mm batt insulation; Vapour barrier; 16 mm GB|||| SB-12\nD1|Demising wall, double stud|15.9 mm Type X GB; 38x89 studs; 89 mm sound batt; 25 mm air space; 38x89 studs; 15.9 mm Type X GB|||| SB-3 ref\nFL1|Floor between suites|Floor finish; Subfloor; Joists; Sound batt; Resilient channel; Type X GB|||| SB-3 ref",
+rm:"Living 4.5x5.0\nKitchen 3.6x4.0\nBedroom 3.4x3.6\nBedroom 3.0x3.4\nBath 2.4x1.8\nUtility 2.4x2.4",
+dr:"D1,810,2135,,Bedroom\nD2,810,2135,20 min,Utility\nD3,860,2135,,Entry",
+wn:"W1,1000,1500,egress,Bedroom\nW2,760,1200,egress,Bedroom\nW3,1200,1200,,Living"};
+try{const r=localStorage.getItem("pd2");if(r){const o=JSON.parse(r);for(const k in o)S[k]=o[k]&&typeof o[k]=="object"&&!Array.isArray(o[k])?Object.assign(S[k]||{},o[k]):o[k]}}catch(e){}
+const sv=()=>{try{localStorage.setItem("pd2",JSON.stringify(S))}catch(e){}};
+const gp=k=>k.split(".").reduce((o,x)=>o&&o[x],S);
+const sp=(k,v)=>{const a=k.split(".");let o=S;a.slice(0,-1).forEach(x=>o=o[x]=o[x]||{});o[a.pop()]=v;sv()};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&","<":"<",">":">>",'"':"""}[c]));
+const slug=s=>(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"");
+const ft=m=>{const i=Math.round(m*39.3701);return Math.floor(i/12)+"'-"+i%12+'"'};
+const du=m=>(+m).toFixed(2)+" m ("+ft(m)+")";
+const n=k=>+gp(k)||0;
+const money=v=>"$"+v.toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});
+const F=(l,k,t,o)=>{const v=gp(k)==null?"":gp(k);return ''+l+""+(o?''+o.map(x=>'<option value="'+x[0]+'"'+(x[0]==v?" selected":"")+">"+x[1]+"").join("")+"":'<input type="'+(t||"text")+'" step="any" data-k="'+k+'" value="'+esc(v)+'">')+(t=="number"&&/^p.(lw|ld|bw|bd|pf|ps)$/.test(k)?''+ft(v)+"":"")+""};
+const TA=(l,k)=>''+l+''+esc(gp(k))+"";
+const C=(k,t,s)=>'<input type="checkbox" data-k="'+k+'"'+(gp(k)?" checked":"")+">"+t+(s?""+s+"":"")+"";
+const R=(a,b,c,d)=>''+a+''+b+''+d+"";
+const QA=(a,b,c,d)=>''+a+""+b+''+d+"";
+const tn=k=>TY.find(x=>x[0]==k)[1];
+const reqs=()=>COM.concat(EX[S.p.type]||[],(S.obc&&Array.isArray(S.obc.items)?S.obc.items:[]).map(x=>[esc(x.topic),esc(x.requirement+(x.article?" ("+x.article+")":""))]));
+const shs=()=>DS.concat(SB,SX[S.p.type]||[]).sort((a,b)=>a[0]<b[0]?-1:1);
+const rk=()=>reqs().map((x,i)=>"chk."+S.p.type+""+i),sk=()=>shs().map(x=>"sh."+x[0]);
+const cnt=a=>a.filter(k=>gp(k)).length;
+const pbar=(a,b)=>'';
+function cp(id){const t=$("#"+id);t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand("copy")}}
+const M=()=>S.mu[slug(S.p.muni)]||{};
+function winCheck(){const o=[];S.wn.split("\n").filter(Boolean).forEach(l=>{const c=l.split(",").map(x=>x.trim()),w=+c[1]||0,h=+c[2]||0,a=wh/1e6,eg=/egress/i.test(c[3]||""),ok=!eg||(a>=.35&&Math.min(w,h)>=380);o.push({c,a,eg,ok})});return o}
+function SHT(no,ti,sc,body){const p=S.p,t=(x,y,s,z,w)=>'<text x="'+x+'" y="'+y+'" font-size="'+(z||9)+'"'+(w?' font-weight="bold"':"")+">"+esc(s)+"";
+return ''+body+t(940,40,p.firm||"Your firm",12,1)+t(940,54,"Permit drawings",8)+t(940,100,"PROJECT",7)+t(940,114,p.name||"Project",10,1)+t(940,128,p.addr,8)+t(940,160,"ISSUED FOR",7)+t(940,172,p.issue,8)+t(940,184,p.date,8)+t(940,630,"SHEET",7)+t(940,646,ti,10,1)+t(940,700,"SCALE: "+sc,8)+t(940,750,no,26,1)+""}
+const tx=(x,y,s,z,w,c)=>'<text x="'+x+'" y="'+y+'" font-size="'+(z||11)+'"'+(w?' font-weight="bold"':"")+(c?' fill="'+c+'"':"")+">"+esc(s)+"";
+function a000(){let s=tx(40,70,S.p.name||"Project name",30)+tx(40,100,S.p.addr,14)+tx(40,130,"Client: "+S.p.client,12)+tx(40,150,"Project type: "+tn(S.p.type),12)+tx(40,170,"Code: "+S.p.code,12)+tx(520,52,"Drawing list",16,1);shs().forEach((x,i)=>{const y=62+i20;s+=''+tx(528,y+14,x[0],10,1)+tx(590,y+14,x[1],10)});return SHT("A000","Cover and index","NTS",s)}
+function a001(){let y=50,s=tx(40,y,"ID",10,1)+tx(160,y,"Assembly",10,1)+tx(640,y,"RSI",10,1)+tx(700,y,"FRR",10,1)+tx(760,y,"STC",10,1)+tx(820,y,"Listing",10,1)+'';y=66;
+S.as.split("\n").filter(Boolean).forEach(l=>{const c=l.split("|").map(x=>x.trim()),ly=(c[2]||"").split(";").map(x=>x.trim()).filter(Boolean),h=Math.max(76,ly.length15+34);if(y+h>750)return;
+s+=''+tx(40,y+20,c[0],12,1);const lh=(h-20)/Math.max(1,ly.length);ly.forEach((a,i)=>{s+='<rect x="90" y="'+(y+10+ilh)+'" width="56" height="'+lh+'" fill="'+(i%2?"#f3e3a0":"#ddd")+'" stroke="#000"/>'+tx(160,y+34+i15,a,10)});
+s+=tx(160,y+16,c[1],11,1)+tx(640,y+20,c[3]||"-",11)+tx(700,y+20,c[4]||"-",11)+tx(760,y+20,c[5]||"-",11)+tx(820,y+20,c[6]||"",9);y+=h+6});
+return SHT("A001","Construction assemblies","NTS",s)}
+function a003(){const d=S.d,ly=+d.ly||1,th=ly12,sd=d.sd=="6"?48:34,tot=th2+sd,top=150-tot/2,rt=d.rt||"",ra=d.ra||"",mem=d.kind=="wall"?"Studs":"Joists",L=(t,m)=>String(t).slice(0,m||50);
+let s=''+tx(0,0,"FIRE SEPARATION: "+(d.kind=="wall"?"WALL":"CEILING / FLOOR")+" SECTION (NTS)",14,1)+'';
+for(let i=0;i<5;i++)s+='';
+for(let i=0;i<ly;i++)s+='';
+s+=tx(6,top+10,"SUITE A",10)+tx(6,top+tot-2,"SUITE B",10);
+[[400,top+th/2,60,ly+" layer(s) "+d.gt+" each side"],[441,top+th+sd.3,100,mem+": "+d.st],[390,top+th+sd*.7,140,"Insulation: "+d.ins],[400,top+th+sd+th/2,180,"Same gypsum on Suite B side"]].forEach((c,i)=>{s+='<polyline points="'+c[0]+","+c[1]+" 470,"+c[2]+'" stroke="#000" fill="none"/>'+tx(476,c[2]+4,(i+1)+". "+L(c[3]),11)});
+s+=tx(0,250,"Required rating: "+L(rt,20)+" | Listed assembly: "+L(ra,24)+" | Verify against the code",12,1)+"";
+fn().split("\n").forEach((l,i)=>{s+=tx(40,350+i19,l,i?10.5:12,!i)});return SHT("A003","Fire separation","NTS",s)}
+function a100(){const p=S.p,m=M(),lw=+p.lw,ld=+p.ld,bw=+p.bw,bd=+p.bd,sc=Math.min(520/lw,540/ld),ox=60,oy=90,W=lwsc,H=ldsc,f=+m.front||0,r=+m.rear||0,sd=+m.side||0,pf=+p.pf,ps=+p.ps,rear=ld-pf-bd,right=lw-ps-bw;
+let s='';
+if(f||r||sd)s+=''+tx(ox+sdsc+4,oy+rsc+12,"Setback envelope (by-law)",9,0,"#c00");
+s+=''+tx(ox+pssc+6,oy+H-(pf+bd/2)sc,"PROPOSED BUILDING",11,1)+tx(ox+W/2-30,oy+H+20,"STREET",12,1)+tx(ox,oy-8,"Lot width "+du(lw),10)+'<path d="M'+(ox+W+40)+" "+(oy+40)+" l8 -30 l8 30 l-8 -8z" fill="#000"/>"+tx(ox+W+43,oy+56,"N",11,1);
+const ck=(l,v,mn)=>({t:l+": "+du(v)+(mn?" (min "+du(mn)+")":""),c:mn&&v<mn?"#c00":"#060"}),cov=bwbd/(lwld)100,mc=+m.cov||0;
+[ck("Front",pf,f),ck("Rear",rear,r),ck("Left side",ps,sd),ck("Right side",right,sd)].forEach((o,i)=>s+=tx(640,150+i20,o.t,11,0,o.c));
+s+=tx(640,110,"SITE STATISTICS",12,1)+tx(640,240,"Lot area: "+(lwld).toFixed(1)+" m² ("+Math.round(lwld10.7639)+" ft²)",11)+tx(640,260,"Building footprint: "+(bw*bd).toFixed(1)+" m²",11)+tx(640,280,"Coverage: "+cov.toFixed(1)+"%"+(mc?" (max "+mc+"%)":""),11,1,mc&&cov>mc?"#c00":"#060")+tx(640,310,"Municipality: "+(p.muni||"-"),11);s+=tx(640,340,"Feasibility: "+feas().t,12,1,feas().c);
+return SHT("A100","Site plan","NTS",s)}
+function a201(){const bw=+S.p.bw||9,rs=S.rm.split("\n").map(l=>l.match(/^(.?)\s+([\d.]+)\s[x×]\s*([\d.]+)/)).filter(Boolean).map(a=>({n:a[1],w:+a[2],d:+a[3]}));let x=0,y=0,rh=0,tot=0;rs.forEach(r=>{if(x>0&&x+r.w>bw){y+=rh;x=0;rh=0}r.x=x;r.y=y;x+=r.w;rh=Math.max(rh,r.d);tot+=r.wr.d});const th=y+rh||1,sc=Math.min(600/bw,480/th);
+let s=tx(40,40,"PROPOSED FLOOR PLAN (schematic, NTS)",14,1);rs.forEach(r=>{s+=''+tx(66+r.xsc,86+r.ysc,r.n,12,1)+tx(66+r.xsc,101+r.ysc,r.w.toFixed(2)+" x "+r.d.toFixed(2)+" m",9)+tx(66+r.xsc,113+r.ysc,"("+ft(r.w)+" x "+ft(r.d)+")",9)});
+s+=tx(40,740,"Total room area: "+tot.toFixed(1)+" m² ("+Math.round(tot10.7639)+" ft²). Dimensions are room sizes. Walls, doors and fixtures are added in CAD.",11);return SHT("A201","Floor plan","NTS",s)}
+function a701(){let s=tx(40,40,"DOOR SCHEDULE",13,1),y=52;const hd=(a,b)=>{let q="";a.forEach((t,i)=>q+=tx(b[i],y+14,t,10,1));return ''+q};
+s+=hd(["Mark","Room","Width mm","Height mm","Fire rating","Width (ft-in)"],[40,120,300,400,500,640]);y+=20;S.dr.split("\n").filter(Boolean).forEach(l=>{const c=l.split(",").map(x=>x.trim());s+=''+tx(40,y+13,c[0],10)+tx(120,y+13,c[4]||"",10)+tx(300,y+13,c[1]||"",10)+tx(400,y+13,c[2]||"",10)+tx(500,y+13,c[3]||"-",10)+tx(640,y+13,ft((+c[1]||0)/1000),10);y+=18});
+y+=30;s+=tx(40,y,"WINDOW SCHEDULE",13,1);y+=12;s+=hd(["Mark","Room","Width mm","Height mm","Egress","Area m²","Check"],[40,120,300,400,500,580,680]);y+=20;
+winCheck().forEach(o=>{const c=o.c;s+=''+tx(40,y+13,c[0],10)+tx(120,y+13,c[4]||"",10)+tx(300,y+13,c[1]||"",10)+tx(400,y+13,c[2]||"",10)+tx(500,y+13,o.eg?"Yes":"No",10)+tx(580,y+13,o.a.toFixed(2),10)+tx(680,y+13,o.eg?(o.ok?"OK":"CHECK: below 0.35 m² or 380 mm"):"-",10,1,o.eg&&!o.ok?"#c00":"#060");y+=18});
+s+=tx(40,y+30,"Egress windows: clear unobstructed opening of at least 0.35 m² with no dimension under 380 mm (9.9.10.1). Verify the manufacturer’s clear opening.",10);return SHT("A701","Door and window schedules","NTS",s)}
+const SF={A000:a000,A001:a001,A003:a003,A100:a100,A201:a201,A701:a701};
+function fn(){const d=S.d,r=d.rt||"",a=d.ra||"";return["FIRE SEPARATION NOTES","1. Fire separation to have a fire-resistance rating of "+r+" (confirm against the code and listed assembly "+a+").","2. Separation continuous at floor, ceiling, wall junctions, plates and service chases.","3. Penetrations sealed with a listed firestop system matching the rating.","4. Ducts through the separation to meet code requirements for dampers or rated ducts.","5. Electrical boxes not back to back. Offset or protect per the listed assembly.","6. Doors in the separation fire-rated with closers and frames. Confirm rating.","7. Fire block or draftstop joist and concealed spaces where the code requires.","8. Sound transmission of the assembly to meet the code requirement. Confirm STC.","9. Fasteners, screw spacing and joint treatment per the listed assembly."].join("\n")}
+function pP(){return 'Ontario Building Code · Part 9 workbenchPermit-ready drawings without the busywork.Check code topics, verify zoning, generate title-blocked sheets and fire separation details, then quote and track the permit.PROJECT STATUSProject'+F("Project name","p.name")+F("Client","p.client")+F("Site address","p.addr")+F("Municipality","p.muni")+F("Project type","p.type","",TY)+F("Your firm (title block)","p.firm")+F("Issued for","p.issue")+F("Date","p.date","date")+F("Code edition","p.code")+F("Storeys","p.sto","number")+F("Designer name and BCIN","p.bcin")+F("Structural engineer (P.Eng.)","p.peng")+F("Longest span (ft)","p.span","number")+F("Clear ceiling height (m)","p.ceil","number")+F("Floor area to build or renovate (m²)","p.area","number")+'Generate zoning by-law and OBC requirementsNeeds the project type, site address and area. Searches the web, fills the zoning profile and builds the Building Code requirement list for this project.'}
+function uP(){const r=rk(),k=sk(),m=MS.filter((x,i)=>gp("tr.s"+i)=="done").length,a=cnt(r),b=cnt(k);$("#o").innerHTML=R("Code topics reviewed",a+" of "+r.length,a==r.length?"bp":"bw",a==r.length?"DONE":"OPEN")+R("Sheets and forms ready",b+" of "+k.length,b==k.length?"bp":"bw",b==k.length?"READY":"IN PROGRESS")+R("Permit milestones",m+" of "+MS.length,m==MS.length?"bp":"bi",m==MS.length?"APPROVED":"TRACKING")}
+function pC(){return 'Code topics for '+esc(tn(S.p.type))+'Topic pointers only. Confirm every article and value in the current Building Code.'+reqs().map((x,i)=>C("chk."+S.p.type+"_"+i,x[0],x[1])).join("")+'Interior stair and egress check'+F("Max riser (mm)","st.rise","number")+F("Min run (mm)","st.run","number")+F("Headroom (mm)","st.hd","number")+'Permit set readiness'+shs().map(x=>C("sh."+x[0],""+x[0]+" "+x[1])).join("")+""}
+function uC(){const r=rk(),a=cnt(r),k=sk(),b=cnt(k),s=S.st,w=winCheck(),bad=w.filter(x=>!x.ok).length;$("#o1").innerHTML=""+a+" of "+r.length+" reviewed"+pbar(a,r.length);$("#o2").innerHTML=""+b+" of "+k.length+" ready"+pbar(b,k.length);
+const so=+s.rise<=200&&+s.run>=255&&+s.hd>=1950;$("#o").innerHTML=QA("Stair geometry (9.8, private stair)","Rise max 200 mm, run min 255 mm, headroom min 1950 mm",so?"bp":"bf",so?"PASS":"FAILS")+QA("Egress windows (A701)",w.filter(x=>x.eg).length+" egress windows listed. Min 0.35 m², no dimension under 380 mm",bad?"bf":"bp",bad?bad+" TO FIX":"PASS")+(()=>{const c=+S.p.ceil;return QA("Clear ceiling height (9.5)","Generally 2.1 m. About 1.95 m is allowed under beams and ducts. Verify the article.",!c?"bw":c>=2.1?"bp":c>=1.95?"bw":"bf",!c?"ENTER VALUE":c>=2.1?"PASS":c>=1.95?"CHECK":"FAILS")})()}
+function pZ(){const m=S.p.muni;if(!m)return 'Enter a municipality on the Project tab. Its by-law values are saved and reused on every project in that town.';const s="mu."+slug(m)+".";return 'By-law profile: '+esc(m)+''+F("Zone",s+"zone")+F("Min front setback (m)",s+"front","number")+F("Min rear setback (m)",s+"rear","number")+F("Min side setback (m)",s+"side","number")+F("Max lot coverage (%)",s+"cov","number")+F("Max height (m)",s+"ht","number")+F("Parking",s+"park")+F("ARU or garden suite rules",s+"aru")+F("By-law link or section",s+"url")+'Enter from the official by-law and re-verify when it changes.This project on the lot'+F("Lot frontage (m)","p.lw","number")+F("Lot depth (m)","p.ld","number")+F("Building width (m)","p.bw","number")+F("Building depth (m)","p.bd","number")+F("Front setback proposed (m)","p.pf","number")+F("Left side proposed (m)","p.ps","number")+'Zoning items verified'+ZON.map((x,i)=>C("chk.z"+i,x)).join("")+'Live site plan'}
+function uZ(){const m=M(),p=S.p,lw=+p.lw,ld=+p.ld,bw=+p.bw,bd=+p.bd,t=[["Front",+p.pf,+m.front],["Rear",ld-p.pf-bd,+m.rear],["Left side",+p.ps,+m.side],["Right side",lw-p.ps-bw,+m.side]],cov=bwbd/(lwld)*100,o=t.map(x=>QA(x[0]+" setback",du(x[1])+(x[2]?" (min "+du(x[2])+")":" (no min entered)"),x[2]&&x[1]<x[2]?"bf":"bp",x[2]&&x[1]<x[2]?"BELOW MIN":"OK")).join("");$("#o").innerHTML=o+QA("Lot coverage",cov.toFixed(1)+"%"+(m.cov?" (max "+m.cov+"%)":""),m.cov&&cov>+m.cov?"bf":"bp",m.cov&&cov>+m.cov?"OVER":"OK")+fb();$("#zs").innerHTML=a100()}
+function pD(){const d=S.sel,o=DS.map(x=>[x[0],x[0]+"  "+x[1]]);let f="";if(d=="A001")f=TA("Assemblies, one per line: ID|Name|Layers separated by ;|RSI|FRR|STC|Listing","as");if(d=="A003")f=''+F("Assembly","d.kind","",[["wall","Wall between suites"],["ceil","Ceiling / floor"]])+F("Gypsum layers each side","d.ly","",[["1","1"],["2","2"]])+F("Gypsum board","d.gt")+F("Framing depth","d.sd","",[["4","4 in"],["6","6 in"]])+F("Framing","d.st")+F("Insulation","d.ins")+F("Required rating (from code)","d.rt")+F("Listed assembly (ULC / SB-3)","d.ra")+"";
+if(d=="A100")f='Edit lot, building and setbacks on the Zoning tab. Sheet updates automatically.';if(d=="A201")f=TA("Rooms, one per line: Name WxD in metres","rm");if(d=="A701")f=''+TA("Doors: mark,width mm,height mm,fire rating,room","dr")+TA("Windows: mark,width mm,height mm,egress,room","wn")+"";
+return 'Drawing sheets'+F("Sheet","sel","",o)+''+f+'Sheets use your title block. Use Print / Save PDF in your browser to save a sheet, or copy the SVG code into your CAD tool.Copy SVG code'}
+function uD(){const v=SFS.sel;$("#sh").innerHTML=v;$("#sx").value=v}
+const XN={aru:["Fire separation between dwelling units to have the rating shown on the detail sheet.","Each bedroom to have a window or door meeting egress requirements.","Verify ceiling heights, stair dimensions and exit paths on site before framing.","Heating, ventilation and electrical for each suite coordinated with the HVAC designer and ESA."],wall:["Provide temporary shoring before removing any load-bearing wall.","Beam, posts and bearing per the structural engineer’s drawings."],add:["Footings below frost depth per code and engineer.","Tie new construction to the existing and keep grading away from the building."],gar:["Confirm servicing with the municipality before construction.","Keep the emergency access route and exit path shown on the site plan."],cus:["Energy compliance package and HVAC design before permit issuance.","Confirm septic, well or municipal services."],fit:["Confirm occupant load, exits and barrier-free requirements against Part 3.","Alarm and sprinkler changes by licensed contractors."]};
+function pN(){return 'General notesCopy textContractor sequence and inspectionsCopy text'}
+function uN(){const p=S.p,L=["GENERAL NOTES: "+(p.name||"Project"),p.addr,""];["All work to comply with "+p.code+" and applicable municipal by-laws"+(p.muni?" ("+p.muni+")":"")+".","Contractor to verify all dimensions and existing conditions on site and report discrepancies to the designer.","Do not scale drawings. Written dimensions govern.","Keep the permit and approved drawings on site. Call for inspections as the building department requires.","Structural members as shown on structural drawings or engineer’s details.","Install smoke and CO alarms as the code requires and test before occupancy."].concat(XN[p.type]||[]).forEach((x,i)=>L.push((i+1)+". "+x));("#gn").value=L.join("\n");("#sq").value=["CONTRACTOR SEQUENCE","1. Verify site and permit conditions.","2. Protection and shoring if required.","3. Demolition and excavation.","4. Framing and structure.","5. Rough-in plumbing, electrical, HVAC.","6. Request framing and rough-in inspections.","7. Insulation and vapour barrier.","8. Fire separation: gypsum, firestopping, rated doors.","9. Request insulation and fire separation inspections.","10. Finishes, alarms, final inspection, occupancy.","","Tip: photograph concealed work before covering it."].join("\n")}
+function pQ(){return 'Fee packages'+F("Tier 1: As-built ($)","q.t1","number")+F("Tier 2: Permit set ($)","q.t2","number")+F("Tier 3: Permit + coordination + submission ($)","q.t3","number")+F("Package for quote","q.sel","",[["t1","Tier 1"],["t2","Tier 2"],["t3","Tier 3"]])+F("Extras ($)","q.ex","number")+F("Extras description","q.exd")+'Copy quotePermit tracker'+MS.map((x,i)=>''+x+''+[["","Not started"],["wip","In progress"],["done","Done"]].map(o=>'<option value="'+o[0]+'"'+(gp("tr.s"+i)==o[0]?" selected":"")+">"+o[1]+"").join("")+""+F("Date","tr.d"+i,"date")+"").join("")+'RFI log'+S.rfi.map((x,i)=>C("rfi."+i+".done",esc(x.t))).join("")+'Add itemCopy client update'}
+function addR(){const v=$("#ri").value.trim();if(!v)return;S.rfi.push({t:v,done:false});sv();render()}
+function uQ(){const q=S.q,sel=q.sel||"t2",t={t1:["As-built measure","Site measure and existing drawings."],t2:["Permit drawing set (BCIN)","Existing and proposed plans, sections, elevations, details, code matrix, Schedule 1."],t3:["Permit set with coordination and submission","Permit set, structural and HVAC coordination, municipal submission, RFI support."]}[sel],sub=n("q."+sel)+n("q.ex");$("#qt").value=["QUOTE: "+(S.p.name||"Project"),"Client: "+S.p.client,"Site: "+S.p.addr,"","Package: "+t[0],"Scope: "+t[1],"Fee: "+money(n("q."+sel)),q.ex?"Extras"+(q.exd?" ("+q.exd+")":"")+": "+money(n("q.ex")):"","Subtotal: "+money(sub),"HST (13%): "+money(sub*.13),"Total: "+money(sub1.13),"","Engineering, survey, municipal and conservation fees excluded unless stated."].join("\n");
+const m=MS.map((x,i)=>({x,s:gp("tr.s"+i),d:gp("tr.d"+i)})),dn=m.filter(x=>x.s=="done").length,op=S.rfi.filter(x=>!x.done);\(("#o").innerHTML="<b>"+dn+" of "+MS.length+" done</b>"+pbar(dn,MS.length);\)("#st").value=["PROJECT UPDATE: "+(S.p.name||"Project"),""].concat(m.map(x=>(x.s=="done"?"[Done] ":x.s=="wip"?"[In progress] ":"[Pending] ")+x.x+(x.d?" ("+x.d+")":"")),["","Open items: "+(op.length?op.map(x=>x.t).join("; "):"none")]).join("\n")}
+function feas(){const m=M(),p=S.p,lw=+p.lw,ld=+p.ld,bw=+p.bw,bd=+p.bd,L=[];if(!(+m.front||+m.rear||+m.side||+m.cov))return{t:"NO BY-LAW VALUES YET",c:"#b45309",l:["Run the address lookup or enter by-law values on the Zoning tab."]};
+[["front",+p.pf,"Front setback"],["rear",ld-p.pf-bd,"Rear setback"],["side",+p.ps,"Left side setback"],["side",lw-p.ps-bw,"Right side setback"]].forEach(x=>{const mn=+m[x[0]];if(mn&&x[1]<mn)L.push(x[2]+" is "+x[1].toFixed(2)+" m, needs "+mn+" m. Shift or shrink the building, or apply for a minor variance.")});const cov=bwbd/(lwld)100;if(+m.cov&&cov>+m.cov)L.push("Coverage "+cov.toFixed(1)+"% exceeds "+m.cov+"%. Reduce the footprint.");return L.length?{t:"NOT FEASIBLE AS DRAWN",c:"#c00",l:L}:{t:"FEASIBLE ON ZONING"+(S.lkv?"":" (UNVERIFIED)"),c:"#060",l:["Setbacks and coverage meet the entered by-law values. Confirm height, parking and overlays."]}}
+function fb(){const f=feas();return 'Feasibility'+f.l.map(esc).join(" ")+'<span class="badge '+(f.c=="#060"?"bp":f.c=="#c00"?"bf":"bw")+'">'+f.t+""}
+const num=v=>v==null||v===""||isNaN(+v)?"":+v;
+function pL(){return 'Find the by-law from the addressSearches the web for the municipality, zoning by-law and zone standards for this address, then fills the zoning profile. Results can be incomplete, so verify them against the official by-law and the municipal zoning map.'+F("Site address","p.addr")+'Search by-law for this addressResult'}
+async function lookup(){
+if(cur!="L"){cur="L";render()}
+const o=\(("#lk"),b=\)("#lb"),a=(S.p.addr||"").trim();
+if(a.length<8){o.textContent="Enter the full site address first.";return}
+if(b)b.disabled=true;
+o.textContent="Searching municipal sources and 2024 OBC. This can take ~15–20 seconds...";
+try{
+const zoningPrompt="You are helping an Ontario building designer. Using web search, find the zoning requirements for this site address: "+a+"\nIdentify the municipality, the zoning by-law that applies, and the zone of the property if it can be determined; otherwise give the standard residential zone provisions most likely to apply and say so in notes. Use official municipal sources first. Reply with only a JSON object: {"municipality":string,"by_law":string,"zone":string,"front_m":number|null,"rear_m":number|null,"side_m":number|null,"coverage_pct":number|null,"height_m":number|null,"parking":string,"aru_rules":string,"sources":[https urls],"confidence":"high"|"medium"|"low","notes":string}. Use null where a value could not be confirmed. Never guess numbers.";
+const resp=await fetch("/api/lookup",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({zoningPrompt,obcPrompt:OBCP(a)})
+});
+const data=await resp.json();
+if(!resp.ok||data.error)throw new Error(data.error||"Lookup failed");
+const r=data.zoning;S.lk=Object.assign({},r,{date:new Date().toISOString().slice(0,10)});
+S.lkv=false;
+if(r.municipality)S.p.muni=String(r.municipality);
+const m=S.mu[slug(S.p.muni)]=S.mu[slug(S.p.muni)]||{},st=(k,v)=>{if(v!==""&&v!=null)m[k]=v};
+st("zone",r.zone);st("front",num(r.front_m));st("rear",num(r.rear_m));st("side",num(r.side_m));st("cov",num(r.coverage_pct));st("ht",num(r.height_m));st("park",r.parking);st("aru",r.aru_rules);st("url",(r.by_law||"")+" "+((r.sources||[])[0]||""));
+if(data.obc){
+S.obc=data.obc;
+Object.keys(S.chk).forEach(k=>{if(k.indexOf(S.p.type+"_")==0)delete S.chk[k]});
+S.obcv=false;
+}else{
+S.obc=null;
+}
+sv();render();
+$("#lk").textContent="Done on "+S.lk.date+"."+(S.obc?"":" The Building Code search failed. Run it again.")+" Check every value below before relying on it.";
+}catch(e){
+o.textContent="Lookup failed ("+((e&&e.message)||"error")+"). Enter by-law values on the Zoning tab.";
+}finally{
+if(b)b.disabled=false;
+}
+}
+function OBCP(a){const p=S.p,fp=p.bwp.bd,sto=+p.sto||1,ar=+p.area||fpsto;return `You are helping an Ontario building designer. Using web search, find the Ontario Building Code requirements that apply to this project. Use the 2024 Ontario Building Code (O. Reg. 163/24, as amended), Ontario government and municipal sources first.
+Project type: ${tn(p.type)}
+Site address: ${a}
+Building footprint: ${fp.toFixed(1)} m2, sto storey(s), floor area of the work: {ar.toFixed(1)} m2p.ceil?", clear ceiling height "+p.ceil+" m":""{p.span?", longest span "+p.span+" ft":""}.
+List only requirements that apply to this project. Cover where relevant: compliance path (Part 9 or Part 3), fire separations and ratings, spatial separation, egress and windows, stairs and guards, ceiling heights, ventilation, smoke and CO alarms, structure, energy (SB-12 or 9.36), plumbing, and the documents and forms for the permit application. Give the article number and the actual required value for each. Reply with only a JSON object: {"part":string,"items":[{"topic":string,"requirement":string,"article":string,"reason":string}],"documents":[string],"sources":[https urls],"confidence":"high"|"medium"|"low","notes":string}. Maximum 14 items. Never invent article numbers or values: leave article empty if unsure.`}
+function obcBox(){const o=S.obc;if(!o)return"";return 'Building Code requirements for this projectPath: '+esc(o.part||"-")+" · confidence "+esc(o.confidence||"low")+". These are added to the Code QA checklist and the Drawing needs tab."+[].concat(o.items||[]).map(x=>QA(esc(x.topic),esc(x.requirement)+(x.reason?" Why: "+esc(x.reason):""),"bi",esc(x.article||"CHECK"))).join("")+(Array.isArray(o.documents)&&o.documents.length?'Documents to submit: '+o.documents.map(esc).join("; ")+"":"")+(o.notes?''+esc(o.notes)+"":"")+'Sources: '+[].concat(o.sources||[]).filter(u=>/^https:///.test(u)).map(u=>''+esc(u.replace(/^https:///,"").slice(0,50))+"").join(" · ")+""+C("obcv","I verified these against the current Building Code")}
+function uL(){const r=S.lk;if(!r){$("#o").innerHTML='No lookup yet. Enter the address and search.';return}const V=(a,b)=>{const e=b==null||b==="";return QA(a,e?"Not confirmed":esc(b),e?"bw":"bi",e?"CHECK":"FOUND")};$("#o").innerHTML=R(esc(r.municipality||"Municipality unknown"),esc((r.by_law||"By-law not identified")+" · zone "+(r.zone||"unknown")+" · "+r.date),r.confidence=="high"?"bp":r.confidence=="medium"?"bw":"bf",esc(String(r.confidence||"low")).toUpperCase()+" CONFIDENCE")+V("Front setback (m)",r.front_m)+V("Rear setback (m)",r.rear_m)+V("Side setback (m)",r.side_m)+V("Max coverage (%)",r.coverage_pct)+V("Max height (m)",r.height_m)+V("Parking",r.parking)+V("ARU / garden suite",r.aru_rules)+(r.notes?''+esc(r.notes)+"":"")+'Sources: '+(r.sources||[]).filter(u=>/^https:///.test(u)).map(u=>''+esc(u.replace(/^https:///,"").slice(0,60))+"").join(" · ")+""+C("lkv","I verified these values against the official by-law and zoning map")+fb()+obcBox()}
+function needs(){const p=S.p,m=M(),fp=p.bwp.bd,sto=+p.sto||1,t=p.type,part=fp<=600&&sto<=3?"Part 9":"Part 3",ms=Math.min(+p.ps,p.lw-p.ps-p.bw),A=[];
+A.push(["A000 Cover, index and code matrix",["Code matrix data: "+fp.toFixed(1)+" m² building area, "+(fpsto).toFixed(1)+" m² gross floor area, "+sto+" storey(s). Likely path: "+part+" (Part 9 suits most small buildings up to 3 storeys and 600 m² building area; confirm for the occupancy).","Code edition: "+p.code,"Designer name, BCIN and Schedule 1 reference","Zoning data: zone"+(m.zone?" "+m.zone:"")+", lot area, coverage, setbacks"]]);
+A.push(["A001 Construction assemblies",["Every assembly with RSI, FRR and STC and its listing (SB-3 for rated walls and floors)","Energy compliance values for exterior assemblies (SB-12 or 9.36)"].concat(t=="aru"?["Suite separation wall and ceiling assemblies with rating and sound rating"]:[])]);
+if(t=="aru"||t=="add"||t=="gar"||sto>=3)A.push(["A003 Fire separation",["Plan and section showing every rated separation with its rating","Rated doors, closers and firestopping at penetrations","Smoke and CO alarm locations (9.10.19, 9.33.4)"].concat(ms<1.2?["Side yard is small ("+ms.toFixed(2)+" m): show limiting distance and unprotected opening limits for spatial separation (9.10.14, 9.10.15)"]:["Spatial separation: limiting distances and openings (9.10.14, 9.10.15)"])]);
+A.push(["A100 Site plan",["Lot dimensions and area from the survey, building footprint, coverage "+(m.cov?"(by-law max "+m.cov+"%)":""),"Setbacks dimensioned to every lot line against the by-law","Parking"+(m.park?": "+m.park:" per by-law"),"Grading and drainage direction, services, north arrow"].concat(t=="gar"?["Emergency access path and servicing route"]:[])]);
+A.push(["A201 Floor plans",["Room names, sizes and areas in metric and imperial","Egress windows at least 0.35 m² with no dimension under 380 mm (9.9.10.1)","Stair rise, run and headroom noted (9.8)","Ceiling heights and exit paths"].concat(t=="aru"?["Separate entrance and exit for each suite"]:[]).concat(part=="Part 3"?["Occupant load, exit widths, travel distance and barrier-free path (Part 3)"]:[])]);
+A.push(["A401 Sections and wall sections",["Floor to ceiling heights, floor and roof assemblies","Insulation and air and vapour barrier continuity"].concat(t=="aru"||t=="cus"||t=="add"?["Foundation, footing depth and below-grade waterproofing"]:[])]);
+A.push(["A701 Door and window schedules",["Egress windows flagged and sized","Rated doors with rating and closer","Glazing area per exposing wall where spatial separation applies"]]);
+if(t=="wall"||t=="add"||t=="cus"||t=="gar"||part=="Part 3")A.push(["S1 Structural",["Engineer’s beams, posts and footings with load path","Temporary shoring sequence for removals","Truss or joist layout where applicable"]]);
+A.push(["Forms and energy",["Application form, Schedule 1 and designer BCIN info","Energy compliance package (SB-12 or 9.36)","HVAC design and heat-loss data"]]);if(S.obc&&Array.isArray(S.obc.items))A.push(["Code items from the lookup, to reflect on the drawings",S.obc.items.map(x=>x.topic+": "+x.requirement+(x.article?" ("+x.article+")":""))]);if(S.obc&&Array.isArray(S.obc.documents)&&S.obc.documents.length)A.push(["Documents to submit with the permit",S.obc.documents]);return{part,A}}
+function pW(){const x=needs();return 'What the drawings must reflectBased on '+esc(tn(S.p.type))+', '+(S.p.bwS.p.bd).toFixed(1)+' m² footprint and '+esc(S.p.sto)+' storey(s). Likely compliance path: '+x.part+'. Confirm each item against the current code.'+x.A.map(a=>''+esc(a[0])+''+a[1].map(i=>''+esc(i)+"").join("")+"").join("")}
+const uW=()=>{};
+const RATE={aru:[150,250],add:[300,450],wall:[100,200],gar:[300,450],cus:[300,500],fit:[150,300]};
+function pE(){const r=RATE[S.p.type];return 'Construction estimate inputsStarting rates for '+esc(tn(S.p.type))+': \('+r[0]+" to \)"+r[1]+' per ft². These are placeholders. Replace them with your current local rates.'+F("Floor area to build or renovate (m²)","p.area","number")+F("Rate low ($/ft²)","est.lo","number")+F("Rate high ($/ft²)","est.hi","number")+F("Site work allowance ($)","est.site","number")+F("Contingency (%, blank = 10)","est.ct","number")+F("Design and engineering ($)","est.pro","number")+'Leave area blank to use footprint × storeys from the Project tab.EstimateCopy estimate'}
+function uE(){const p=S.p,r=RATE[p.type],a=+p.area||p.bwp.bd*(+p.sto||1),sf=a10.7639,lo=n("est.lo")||r[0],hi=n("est.hi")||r[1],cv=gp("est.ct")===""||gp("est.ct")==null?10:n("est.ct"),sw=n("est.site"),pr=n("est.pro"),cl=(sflo+sw)(1+cv/100)+pr,ch=(sfhi+sw)(1+cv/100)+pr;\(("#o").innerHTML=R("Floor area",a.toFixed(1)+" m² ("+Math.round(sf)+" ft²)","bi","BASIS")+R("Budget range before HST",money(cl)+" to "+money(ch),"bp","ESTIMATE")+R("With HST (13\%)",money(cl*1.13)+" to "+money(ch*1.13),"bi","TOTAL");\)("#es").value=["BUDGET ESTIMATE: "+(p.name||"Project"),p.addr,"Type: "+tn(p.type),"Area: "+a.toFixed(1)+" m² ("+Math.round(sf)+" ft²)","Rate: "+lo+" to "+hi+" per ft²",sw?"Site work: "+money(sw):"","Contingency: "+cv+"%",pr?"Design and engineering: "+money(pr):"","","Range before HST: "+money(cl)+" to "+money(ch),"With HST (13%): "+money(cl1.13)+" to "+money(ch1.13),"","Budget estimate only. Not a quote. Final cost depends on site conditions, finishes and contractor pricing."].filter(x=>x!=="").join("\n")}
+function pK(){return 'Fields come from the Project, Zoning, Estimate and Code QA tabs. Use Print / Save PDF in your browser to save this summary. Review before submitting.'}
+function uK(){const p=S.p,m=M(),a=+p.area||p.bwp.bd*(+p.sto||1),sf=a10.7639,r=RATE[p.type],val=Math.round(sf((n("est.lo")||r[0])+(n("est.hi")||r[1]))/2),ne=p.type=="wall"||+p.span>12,c=(l,v)=>''+l+""+esc(v||"-")+"";
+$("#ps").innerHTML='Building permit application and Schedule 1 summaryPrepared for the '+esc(p.muni||"municipal")+' building department. Draft for the designer to review.A. Project identification'+c("Authority having jurisdiction",(p.muni||"")+" building department")+c("Zone",m.zone)+c("Site address",p.addr)+c("Owner",p.client)+c("Proposed work",tn(p.type))+c("Estimated construction value (mid-point)",val?"$"+val.toLocaleString("en-CA")+" CAD":"")+'B. Zoning and area'+c("Lot size",du(p.lw)+" x "+du(p.ld)+" ("+(p.lwp.ld).toFixed(1)+" m²)")+c("Footprint / floor area",(p.bwp.bd).toFixed(1)+" m² / "+a.toFixed(1)+" m²")+c("Setbacks (front / rear / left / right)",[p.pf,p.ld-p.pf-p.bd,p.ps,p.lw-p.ps-p.bw].map(v=>(+v).toFixed(2)+" m").join(" / "))+c("Code edition",p.code)+c("Energy compliance path","SB-12 or 9.36 package (select)")+c("Zoning status",feas().t)+'C. Designer and engineer (Schedule 1)'+c("Firm",p.firm)+c("Qualified designer and BCIN",p.bcin)+c("Structural engineer",ne?(p.peng||"Enter engineer")+" (stamped structural drawings)":"Not indicated for this scope. Confirm against the Part 9 span tables.")+c("Submission checklist","☐ Application ☐ Schedule 1 ☐ Site plan ☐ Drawings ☐ Structural ☐ Energy (SB-12) ☐ Survey")+""}
+const T={P:["Project",pP,uP],L:["Address lookup",pL,uL],Z:["Zoning and site",pZ,uZ],W:["Drawing needs",pW,uW],E:["Estimate",pE,uE],C:["Code QA and set",pC,uC],D:["Drawing sheets",pD,uD],K:["Permit forms",pK,uK],N:["Notes",pN,uN],Q:["Quote and tracker",pQ,uQ]};
+let cur="P";
+function upd(){try{T[cur]2}catch(e){}}
+function render(){("#nav").innerHTML=Object.keys(T).map(k=>'<button class="'+(k==cur?"on":"")+'" onclick="go(\''+k+'\')">'+T[k][0]+"</button>").join("");("#m").innerHTML=T[cur]1;upd()}
+function go(k){cur=k;render();scrollTo(0,0)}
+document.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;sp(k,e.target.type=="checkbox"?e.target.checked:e.target.value);if(e.target.dataset.r)render();else upd()});
+render(
